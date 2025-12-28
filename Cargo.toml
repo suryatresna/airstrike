@@ -1,0 +1,42 @@
+[package]
+name = "airfigther"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = "0.17.3"
+rand = "0.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[lib]
+name = "airfigther_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+path = "src/lib.rs"
+
+[[bin]]
+name = "airfigther"
+path = "src/main.rs"
+
+[package.metadata.ios]
+build_targets = ["aarch64-apple-ios"]
+
+[package.metadata.ios.deployment]
+ios_version = "13.0"
+
+[package.metadata.bundle]
+name = "AirFighter"
+identifier = "com.airfighter.game"
+version = "0.1.0"
+resources = ["assets"]
+icon = []
+category = "Game"
+short_description = "Minimalist 3D Combat Simulator"
+long_description = "A sleek, minimalist 3D air combat game. Engage in intense aerial battles with laser weaponry!"
+
+# iOS-specific optimizations
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
